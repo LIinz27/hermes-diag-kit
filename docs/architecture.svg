@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="arch-title arch-desc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace">
+  <title id="arch-title">hermes-diag-kit architecture</title>
+  <desc id="arch-desc">A USB stick (FAT32) runs start.cmd as administrator on a Windows 10/11 client PC: it enables OpenSSH Server, opens firewall TCP 22 only to 100.64.0.0/10, installs Tailscale and joins the tailnet as an ephemeral tag:pocket node. In the tailnet, only the server (Hermes agent) may reach tag:pocket on port 22; tag:pocket cannot start outbound connections. The server runs ssh -i ~/.ssh/hermes_pocket, runs collect.ps1 for a read-only ZIP bundle, then stop.cmd removes every change.</desc>
+  <defs>
+    <marker id="ar-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#f2b441"/>
+    </marker>
+    <marker id="ar-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#eef2f7"/>
+    </marker>
+    <marker id="ar-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b6c5d4"/>
+    </marker>
+  </defs>
+
+  <!-- canvas: mid-dark card so it stays visible on both light and dark GitHub -->
+  <rect x="0" y="0" width="1200" height="600" rx="14" fill="#2a323d" stroke="#5d6f84" stroke-width="1.5"/>
+
+  <!-- header -->
+  <rect x="40" y="26" width="6" height="28" rx="3" fill="#f2b441"/>
+  <text x="60" y="48" font-size="22" font-weight="700" fill="#eef2f7">hermes-diag-kit — architecture</text>
+  <text x="1160" y="47" font-size="14" fill="#b6c5d4" text-anchor="end">3 scripts · no installer · nothing left behind</text>
+  <line x1="40" y1="68" x2="1160" y2="68" stroke="#3d4a59" stroke-width="1.5"/>
+
+  <!-- BLOCK 1: USB stick -->
+  <rect x="40" y="84" width="240" height="332" rx="10" fill="#333d4a" stroke="#5d6f84" stroke-width="1.5"/>
+  <text x="56" y="114" font-size="19" font-weight="700" fill="#eef2f7">USB stick (FAT32)</text>
+  <text x="56" y="138" font-size="14" fill="#b6c5d4">FAT32, scripts + msi</text>
+  <line x1="56" y1="150" x2="264" y2="150" stroke="#4d5c6e"/>
+
+  <text x="56" y="174" font-size="16.5" font-weight="700" fill="#eef2f7">start.cmd</text>
+  <text x="56" y="198" font-size="14" fill="#b6c5d4">› enable OpenSSH Server</text>
+  <text x="56" y="220" font-size="14" fill="#b6c5d4">› firewall 100.64.0.0/10</text>
+  <text x="56" y="242" font-size="14" fill="#b6c5d4">› install Tailscale</text>
+  <text x="56" y="264" font-size="14" fill="#b6c5d4">› auth key ephemeral</text>
+  <text x="72" y="286" font-size="14" fill="#b6c5d4">tag:pocket</text>
+
+  <text x="56" y="322" font-size="16.5" font-weight="700" fill="#eef2f7">collect.ps1</text>
+  <text x="56" y="344" font-size="14" fill="#b6c5d4">› read-only ZIP bundle</text>
+
+  <text x="56" y="378" font-size="16.5" font-weight="700" fill="#eef2f7">stop.cmd</text>
+  <text x="56" y="400" font-size="14" fill="#b6c5d4">› undo every change</text>
+
+  <!-- arrow: USB -> client (human action) -->
+  <line x1="286" y1="248" x2="368" y2="248" stroke="#eef2f7" stroke-width="2" marker-end="url(#ar-ink)"/>
+  <text x="330" y="214" font-size="14" fill="#b6c5d4" text-anchor="middle">run as</text>
+  <text x="330" y="232" font-size="14" fill="#b6c5d4" text-anchor="middle">admin</text>
+
+  <!-- BLOCK 2: client PC -->
+  <rect x="380" y="84" width="330" height="332" rx="10" fill="#333d4a" stroke="#5d6f84" stroke-width="1.5"/>
+  <text x="396" y="114" font-size="19" font-weight="700" fill="#eef2f7">Client PC (Windows 10/11)</text>
+  <text x="396" y="138" font-size="14" fill="#b6c5d4">while the kit is running</text>
+  <line x1="396" y1="150" x2="694" y2="150" stroke="#4d5c6e"/>
+
+  <text x="396" y="178" font-size="16.5" font-weight="700" fill="#eef2f7">sshd :22</text>
+  <text x="396" y="200" font-size="14" fill="#b6c5d4">OpenSSH Server · admin key only</text>
+
+  <text x="396" y="238" font-size="16.5" font-weight="700" fill="#eef2f7">tailscale node  tag:pocket</text>
+  <text x="396" y="260" font-size="14" fill="#b6c5d4">ephemeral · removed when offline</text>
+
+  <text x="396" y="298" font-size="16.5" font-weight="700" fill="#eef2f7">firewall: TCP 22</text>
+  <text x="396" y="320" font-size="14" fill="#b6c5d4">only from 100.64.0.0/10</text>
+
+  <text x="396" y="358" font-size="14" fill="#b6c5d4">built-in allow-all SSH rule</text>
+  <text x="396" y="380" font-size="14" fill="#b6c5d4">disabled while kit runs</text>
+
+  <!-- TAILNET zone between client (710) and server (880) -->
+  <text x="795" y="106" font-size="14" fill="#b6c5d4" text-anchor="middle" letter-spacing="2">TAILNET</text>
+
+  <!-- allowed path: server -> client :22 -->
+  <text x="795" y="168" font-size="16.5" font-weight="700" fill="#f2b441" text-anchor="middle">ssh :22</text>
+  <line x1="876" y1="188" x2="722" y2="188" stroke="#f2b441" stroke-width="2" marker-end="url(#ar-accent)"/>
+  <text x="795" y="214" font-size="14" fill="#b6c5d4" text-anchor="middle">ACL: only &lt;server&gt;</text>
+  <text x="795" y="234" font-size="14" fill="#b6c5d4" text-anchor="middle">→ tag:pocket:22</text>
+
+  <!-- blocked path: tag:pocket cannot start outbound -->
+  <line x1="724" y1="300" x2="836" y2="300" stroke="#b6c5d4" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <line x1="842" y1="292" x2="858" y2="308" stroke="#eef2f7" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="842" y1="308" x2="858" y2="292" stroke="#eef2f7" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="795" y="330" font-size="14" fill="#b6c5d4" text-anchor="middle">no outbound from</text>
+  <text x="795" y="350" font-size="14" fill="#b6c5d4" text-anchor="middle">tag:pocket</text>
+
+  <!-- BLOCK 4: server -->
+  <rect x="880" y="84" width="280" height="332" rx="10" fill="#333d4a" stroke="#5d6f84" stroke-width="1.5"/>
+  <text x="896" y="114" font-size="19" font-weight="700" fill="#eef2f7">Server · Hermes agent</text>
+  <text x="896" y="138" font-size="14" fill="#b6c5d4">any SSH client works</text>
+  <line x1="896" y1="150" x2="1144" y2="150" stroke="#4d5c6e"/>
+
+  <rect x="892" y="164" width="256" height="34" rx="6" fill="#1e242d" stroke="#4d5c6e"/>
+  <text x="902" y="186" font-size="14" fill="#eef2f7">ssh -i ~/.ssh/hermes_pocket</text>
+
+  <text x="896" y="232" font-size="16.5" font-weight="700" fill="#eef2f7">runs collect.ps1</text>
+  <text x="896" y="254" font-size="14" fill="#b6c5d4">over SSH — read-only</text>
+
+  <text x="896" y="292" font-size="16.5" font-weight="700" fill="#eef2f7">reads the ZIP bundle</text>
+  <text x="896" y="314" font-size="14" fill="#b6c5d4">system · disks · logs · WHEA</text>
+
+  <line x1="896" y1="338" x2="1144" y2="338" stroke="#4d5c6e"/>
+  <text x="896" y="362" font-size="14" fill="#b6c5d4">private key never on the stick</text>
+  <text x="896" y="382" font-size="14" fill="#b6c5d4">no agent installed on client</text>
+
+  <!-- session flow -->
+  <line x1="40" y1="436" x2="1160" y2="436" stroke="#3d4a59" stroke-width="1.5"/>
+
+  <!-- chip 1 -->
+  <rect x="40" y="456" width="250" height="104" rx="10" fill="#333d4a" stroke="#5d6f84" stroke-width="1.5"/>
+  <circle cx="70" cy="490" r="13" fill="#f2b441"/>
+  <text x="70" y="495" font-size="16.5" font-weight="700" fill="#1f2530" text-anchor="middle">1</text>
+  <text x="92" y="496" font-size="16.5" font-weight="700" fill="#eef2f7">start.cmd</text>
+  <text x="56" y="526" font-size="14" fill="#b6c5d4">enable sshd,</text>
+  <text x="56" y="546" font-size="14" fill="#b6c5d4">join tailnet (tag:pocket)</text>
+
+  <!-- chip 2 -->
+  <line x1="296" y1="508" x2="322" y2="508" stroke="#b6c5d4" stroke-width="1.5" marker-end="url(#ar-muted)"/>
+  <rect x="330" y="456" width="250" height="104" rx="10" fill="#333d4a" stroke="#5d6f84" stroke-width="1.5"/>
+  <circle cx="360" cy="490" r="13" fill="#f2b441"/>
+  <text x="360" y="495" font-size="16.5" font-weight="700" fill="#1f2530" text-anchor="middle">2</text>
+  <text x="382" y="496" font-size="16.5" font-weight="700" fill="#eef2f7">agent SSH</text>
+  <text x="346" y="526" font-size="14" fill="#b6c5d4">from your server:</text>
+  <text x="346" y="546" font-size="14" fill="#b6c5d4">ssh :22 to tag:pocket</text>
+
+  <!-- chip 3 -->
+  <line x1="586" y1="508" x2="612" y2="508" stroke="#b6c5d4" stroke-width="1.5" marker-end="url(#ar-muted)"/>
+  <rect x="620" y="456" width="250" height="104" rx="10" fill="#333d4a" stroke="#5d6f84" stroke-width="1.5"/>
+  <circle cx="650" cy="490" r="13" fill="#f2b441"/>
+  <text x="650" y="495" font-size="16.5" font-weight="700" fill="#1f2530" text-anchor="middle">3</text>
+  <text x="672" y="496" font-size="16.5" font-weight="700" fill="#eef2f7">collect.ps1</text>
+  <text x="636" y="526" font-size="14" fill="#b6c5d4">read-only bundle:</text>
+  <text x="636" y="546" font-size="14" fill="#b6c5d4">system · logs · disks</text>
+
+  <!-- chip 4 -->
+  <line x1="876" y1="508" x2="902" y2="508" stroke="#b6c5d4" stroke-width="1.5" marker-end="url(#ar-muted)"/>
+  <rect x="910" y="456" width="250" height="104" rx="10" fill="#333d4a" stroke="#5d6f84" stroke-width="1.5"/>
+  <circle cx="940" cy="490" r="13" fill="#f2b441"/>
+  <text x="940" y="495" font-size="16.5" font-weight="700" fill="#1f2530" text-anchor="middle">4</text>
+  <text x="962" y="496" font-size="16.5" font-weight="700" fill="#eef2f7">stop.cmd</text>
+  <text x="926" y="526" font-size="14" fill="#b6c5d4">uninstall + undo,</text>
+  <text x="926" y="546" font-size="14" fill="#b6c5d4">nothing left behind</text>
+</svg>
