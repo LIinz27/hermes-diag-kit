@@ -1,0 +1,81 @@
+// =====================================================================
+// Tailnet policy file — example for Hermes Pocket / hermes-diag-kit
+// Tag: tag:pocket  (a client PC that is currently being diagnosed)
+//
+// What this policy enforces:
+//   - tag:pocket can ONLY be reached on port 22 (SSH) from your server
+//     (the alias "hermes-server" below).
+//   - A tag:pocket device cannot start a connection to anything.
+//   - tag:pocket devices are not visible to other devices, and pocket
+//     devices do not see each other (the netmap is trimmed by the ACLs).
+//
+// How to apply:
+//   Admin console -> Access controls -> Tailnet policy file (JSON editor)
+//   https://console.tailscale.com/admin/acls
+//
+//   a) If your policy file is still the default "allow all"
+//      (acls: [{action accept, src: ["*"], dst: ["*:*"]}]) -> replace the
+//      WHOLE file with this one.
+//   b) If you already have other rules (hosts, groups, ssh, grants, tags):
+//      do NOT replace the whole file. Take from this file:
+//        - the "tagOwners" block -> add tag:pocket
+//        - the "hosts" block     -> add your server's Tailscale IP
+//        - rule (2)              -> paste it into the "acls" array
+//        - the "tests" block     -> paste it into the "tests" array (optional)
+//      and change any allow-all rule whose src is "*" to src
+//      "autogroup:member" / dst "autogroup:member:*" like rule (1) below —
+//      otherwise "*" still exposes tag:pocket devices to every device.
+//
+// Note: this file has NO "ssh" block (Tailscale SSH). If your policy has
+// one, leave it alone — this kit uses OpenSSH sshd on the client PC, not
+// Tailscale SSH.
+// =====================================================================
+{
+  // Who may assign tag:pocket to a device
+  // (also used when creating a tagged auth key). autogroup:admin = every tailnet admin.
+  "tagOwners": {
+    "tag:pocket": ["autogroup:admin"]
+  },
+
+  // Alias for your server (the machine that runs the AI agent / Hermes).
+  // Replace 100.64.0.10 with your own server's Tailscale IP.
+  "hosts": {
+    "hermes-server": "100.64.0.10"
+  },
+
+  "acls": [
+    // (1) Devices owned by users (PCs, laptops, servers) stay free to reach each other.
+    //     Deliberately "autogroup:member", NOT "*": "*" also matches tagged devices,
+    //     which would make pocket devices reachable from every device.
+    {
+      "action": "accept",
+      "src": ["autogroup:member"],
+      "dst": ["autogroup:member:*"]
+    },
+
+    // (2) The only way into a pocket device: from hermes-server, port 22 (SSH) only.
+    {
+      "action": "accept",
+      "src": ["hermes-server"],
+      "dst": ["tag:pocket:22"]
+    }
+
+    // No rule with src "tag:pocket" -> a pocket device cannot start a
+    // connection to anything (including other pocket devices).
+  ],
+
+  // Optional but recommended: Tailscale runs these checks every time the
+  // policy is saved; a change that opens up access is rejected with an error.
+  // If the console rejects this block, delete "tests" and save again.
+  "tests": [
+    {
+      "src": "hermes-server",
+      "accept": ["tag:pocket:22"],
+      "deny": ["tag:pocket:3389", "tag:pocket:445", "tag:pocket:80"]
+    },
+    {
+      "src": "tag:pocket",
+      "deny": ["hermes-server:22", "tag:pocket:22"]
+    }
+  ]
+}

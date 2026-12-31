@@ -1,0 +1,11 @@
+# Runtime leftovers on the stick
+logs/
+state.json
+_collect-*/
+hermes-collect-*.zip
+ts-state/
+
+# Secrets and large binaries never belong in the repo
+authkey.txt
+*.msi
+*.zip
