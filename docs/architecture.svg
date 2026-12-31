@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="arch-title arch-desc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace">
   <title id="arch-title">hermes-diag-kit architecture</title>
-  <desc id="arch-desc">A USB stick (FAT32) runs start.cmd as administrator on a Windows 10/11 client PC: it enables OpenSSH Server, opens firewall TCP 22 only to 100.64.0.0/10, installs Tailscale and joins the tailnet as an ephemeral tag:pocket node. In the tailnet, only the server (Hermes agent) may reach tag:pocket on port 22; tag:pocket cannot start outbound connections. The server runs ssh -i ~/.ssh/hermes_pocket, runs collect.ps1 for a read-only ZIP bundle, then stop.cmd removes every change.</desc>
+  <desc id="arch-desc">A USB stick (FAT32) runs start.cmd as administrator on a Windows 10/11 client PC: it enables OpenSSH Server, opens firewall TCP 22 only to 100.64.0.0/10, installs Tailscale and joins the tailnet as an ephemeral tag:pocket node. In the tailnet, only the server (Hermes agent) may reach tag:pocket on port 22; tag:pocket cannot start outbound connections. The server runs ssh -i ~/.ssh/hermes_pocket and works on the PC as a troubleshooting assistant (optionally running collect.ps1 for a read-only ZIP bundle), then stop.cmd removes every change.</desc>
   <defs>
     <marker id="ar-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#f2b441"/>
@@ -89,11 +89,11 @@
   <rect x="892" y="164" width="256" height="34" rx="6" fill="#1e242d" stroke="#4d5c6e"/>
   <text x="902" y="186" font-size="14" fill="#eef2f7">ssh -i ~/.ssh/hermes_pocket</text>
 
-  <text x="896" y="232" font-size="16.5" font-weight="700" fill="#eef2f7">runs collect.ps1</text>
-  <text x="896" y="254" font-size="14" fill="#b6c5d4">over SSH — read-only</text>
+  <text x="896" y="232" font-size="16.5" font-weight="700" fill="#eef2f7">runs commands over SSH</text>
+  <text x="896" y="254" font-size="14" fill="#b6c5d4">your troubleshooting assistant</text>
 
-  <text x="896" y="292" font-size="16.5" font-weight="700" fill="#eef2f7">reads the ZIP bundle</text>
-  <text x="896" y="314" font-size="14" fill="#b6c5d4">system · disks · logs · WHEA</text>
+  <text x="896" y="292" font-size="16.5" font-weight="700" fill="#eef2f7">collect.ps1 when useful</text>
+  <text x="896" y="314" font-size="14" fill="#b6c5d4">ZIP: logs · disks · WHEA</text>
 
   <line x1="896" y1="338" x2="1144" y2="338" stroke="#4d5c6e"/>
   <text x="896" y="362" font-size="14" fill="#b6c5d4">private key never on the stick</text>

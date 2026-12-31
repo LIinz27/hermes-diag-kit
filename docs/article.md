@@ -1,12 +1,12 @@
-# A USB stick instead of a remote-desktop install
+# Giving Hermes hands on a PC outside your network
 
-*How hermes-diag-kit lets an AI agent diagnose a Windows PC on site — one stick, one SSH port, nothing left behind.*
+*A USB stick instead of a remote-desktop install: two minutes and your Hermes agent is on a Windows PC in another network, working with you while you troubleshoot — one stick, one SSH port, nothing left behind.*
 
 *Published: 1 January 2027*
 
 ## The situation
 
-You are standing at a client's desk. The printer driver crashed, the PC reboots once a day, and the owner cannot say what happened yesterday. Remote desktop is not an option: nobody wants remote-access software installed on that machine. What you do have is a USB stick. Plug it in, right-click one file, pick *Run as administrator*, and two to four minutes later you are on that PC from your own server — a shell and a diagnostic bundle an agent can read. Then you run `stop.cmd`, unplug, and the machine is as it was.
+Your Hermes agent lives on a server in one network. The PC that needs help is somewhere else — a client's desk, a friend's laptop, your own machine at home while you are travelling. You want the agent there with you while you troubleshoot: reading the logs, checking the disks, running commands, looking at what the machine says — the way a colleague would lean over the keyboard. Remote desktop is not an option: nobody wants remote-access software installed on that machine. What you do have is a USB stick. Plug it in, right-click one file, pick *Run as administrator*, and two to four minutes later Hermes is on that PC over SSH from your server. Then you run `stop.cmd`, unplug, and the machine is as it was.
 
 That is **hermes-diag-kit**. On the stick the scripts say "Hermes Pocket"; the repository is [github.com/LIinz27/hermes-diag-kit](https://github.com/LIinz27/hermes-diag-kit) (MIT).
 
@@ -31,7 +31,7 @@ Everything lives on a FAT32 stick: `start.cmd`, `stop.cmd`, `collect.ps1`, `herm
 
 **The ACL** does the real locking. `docs/tailscale-acl-policy.hujson` is an example for the tailnet policy file. It defines one alias, the server (`hermes-server` → `100.64.0.10` in the example), and two rules: members reach members as usual, and `hermes-server` may reach `tag:pocket` on port 22 and nothing else. No rule has `tag:pocket` as its source, so a pocket device cannot start an outbound connection at all. Two details matter: an "allow all" rule with source `*` also matches tagged devices and would expose the pocket node to everyone, so it must be narrowed to `autogroup:member`; and the policy has no Tailscale SSH block — this kit uses the OpenSSH `sshd` on the client PC. An optional `tests` block rejects a future edit that reopens ports 3389, 445 or 80 on a pocket node.
 
-**The agent** — from the server, `ssh -i ~/.ssh/hermes_pocket <windows-user>@<client-tailscale-ip>`. A Hermes agent, or any SSH client, connects and runs the collector.
+**The agent** — from the server, `ssh -i ~/.ssh/hermes_pocket <windows-user>@<client-tailscale-ip>`. A Hermes agent, or any SSH client, connects and works on the PC — and can run the collector when a snapshot is useful.
 
 **`collect.ps1`** — read-only. It writes to a temp folder on the stick and packs `hermes-collect-<pc>-<date>.zip`: system info, network and firewall configuration, disks with SMART counters and volumes, battery and 60-second energy reports, three days of System and Application event logs (`event-system-3days.csv`, `event-application-3days.csv`, level 1–3, capped at 5,000 rows), WHEA-Logger events, minidump listing, drivers, hotfixes, installed programs, startup commands, DISM `CheckHealth`/`ScanHealth`, and `sfc /verifyonly`. It does not run `sfc /scannow`, `chkdsk` or `dism /RestoreHealth`. A full run typically takes 3–10 minutes, most of it in `ScanHealth`.
 
